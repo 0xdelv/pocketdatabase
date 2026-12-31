@@ -153,7 +153,3 @@ def handle_error(err):
         return failure(message, 429 if message.startswith("FLOOD_WAIT") else 400)
     app.logger.exception("Unhandled error")
     return failure("INTERNAL_ERROR", 500)
-
-
-if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000)
