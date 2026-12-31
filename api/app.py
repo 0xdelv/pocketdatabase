@@ -101,7 +101,7 @@ async def set_value(access_token, key, value):
     return db.access_token
 
 
-@app.route("/set", methods=["GET", "POST"])
+@app.route("/api/set", methods=["GET", "POST"])
 def set_endpoint():
     # Validate first, so a bad request never creates an empty database.
     key = required("key")
@@ -115,7 +115,7 @@ async def get_value(access_token, key):
     return await db.get(key, fallback_value=MISSING)
 
 
-@app.get("/get")
+@app.get("/api/get")
 def get_endpoint():
     token = required("access_token")
     key = required("key")
@@ -125,7 +125,7 @@ def get_endpoint():
     return success(token, key=key, value=value)
 
 
-@app.get("/enum")
+@app.get("/api/enum")
 def enum_endpoint():
     token = required("access_token")
     db = asyncio.run(PocketDB.open(token))  # open() runs records_update()
@@ -135,9 +135,11 @@ def enum_endpoint():
     ]
     return success(token, records=records)
 
-@app.route("/")
+
+@app.route("/api/")
 def main_endpoint():
     raise ApiError("No action. View https://github.com/0xdelv/pocketdatabase for more information.")
+
 
 @app.errorhandler(Exception)
 def handle_error(err):
