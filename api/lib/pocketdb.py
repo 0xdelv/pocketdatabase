@@ -13,7 +13,8 @@ import secrets
 import string
 import urllib.request
 
-import cantor_compr
+# Import fix
+from . import cantor_compr
 
 __version__ = "1.0.0"
 __all__ = ["PocketDB", "Record"]

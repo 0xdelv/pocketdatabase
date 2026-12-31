@@ -28,6 +28,7 @@ from pathlib import Path
 
 API_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(API_DIR))
+sys.path.insert(0, str(API_DIR / "lib"))
 
 from lib.pocketdb import PocketDB, Record
 
