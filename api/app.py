@@ -22,7 +22,7 @@ import json
 from flask import Flask, jsonify, request
 from werkzeug.exceptions import HTTPException
 
-from pocketdb import PocketDB, Record
+from lib.pocketdb import PocketDB, Record
 
 app = Flask(__name__)
 app.json.sort_keys = False
